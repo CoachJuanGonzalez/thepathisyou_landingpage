@@ -31,3 +31,11 @@ coverage/
 # Build outputs
 dist/
 build/
+
+# Local-only: original uncompressed video backup (do not ship to prod)
+pathisyouvideo_original_backup.mp4
+
+# Local-only: design reference screenshots + stray copies (not site assets)
+AbouttheAuthor.png
+oldpartinvitationtext.png
+index - Copy.html
