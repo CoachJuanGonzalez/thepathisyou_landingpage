@@ -1,5 +1,5 @@
 // ========================================
-// GLOBAL CONFIGURATION
+// THE PATH IS YOU — cinematic descent
 // ========================================
 
 const CONFIG = {
@@ -16,12 +16,10 @@ const submitBtn = document.getElementById('submit-btn');
 const successMessage = document.getElementById('success-message');
 const stickyCta = document.getElementById('sticky-cta');
 
-// Form inputs
 const emailInput = document.getElementById('email');
 const firstNameInput = document.getElementById('firstName');
 const commitmentInput = document.getElementById('commitment');
 
-// Error messages
 const emailError = document.getElementById('email-error');
 const firstNameError = document.getElementById('firstName-error');
 const commitmentError = document.getElementById('commitment-error');
@@ -54,7 +52,6 @@ function hideError(input, errorElement) {
 function validateForm() {
     let isValid = true;
 
-    // Validate email
     const emailValue = emailInput.value.trim();
     if (!validateRequired(emailValue)) {
         showError(emailInput, emailError, 'Email address is required');
@@ -66,7 +63,6 @@ function validateForm() {
         hideError(emailInput, emailError);
     }
 
-    // Validate first name
     const firstNameValue = firstNameInput.value.trim();
     if (!validateRequired(firstNameValue)) {
         showError(firstNameInput, firstNameError, 'First name is required');
@@ -78,9 +74,8 @@ function validateForm() {
         hideError(firstNameInput, firstNameError);
     }
 
-    // Validate commitment checkbox
     if (!commitmentInput.checked) {
-        showError(commitmentInput, commitmentError, 'Please confirm your commitment to share feedback');
+        showError(commitmentInput, commitmentError, 'Please confirm to continue');
         isValid = false;
     } else {
         hideError(commitmentInput, commitmentError);
@@ -89,13 +84,11 @@ function validateForm() {
     return isValid;
 }
 
-// Check if all required fields are filled to enable/disable button
 function checkFormCompletion() {
     const emailFilled = emailInput.value.trim().length > 0;
     const firstNameFilled = firstNameInput.value.trim().length > 0;
     const commitmentChecked = commitmentInput.checked;
 
-    // Enable button only if all required fields are filled
     if (emailFilled && firstNameFilled && commitmentChecked) {
         submitBtn.disabled = false;
         submitBtn.classList.remove('disabled');
@@ -124,7 +117,6 @@ firstNameInput.addEventListener('blur', () => {
     }
 });
 
-// Clear errors on input and check form completion
 emailInput.addEventListener('input', () => {
     hideError(emailInput, emailError);
     checkFormCompletion();
@@ -148,9 +140,7 @@ async function submitToAirtable(formData) {
     try {
         const response = await fetch(CONFIG.airtableApiUrl, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(formData)
         });
 
@@ -170,16 +160,13 @@ async function submitToAirtable(formData) {
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // Validate form
     if (!validateForm()) {
         return;
     }
 
-    // Disable button and show loading state
     submitBtn.disabled = true;
     submitBtn.classList.add('loading');
 
-    // Prepare form data
     const formData = {
         email: emailInput.value.trim(),
         firstName: firstNameInput.value.trim(),
@@ -189,15 +176,12 @@ form.addEventListener('submit', async (e) => {
         website: document.getElementById('website').value // Honeypot field
     };
 
-    // Submit to Airtable
     const result = await submitToAirtable(formData);
 
     if (result.success) {
-        // Hide form and show success message
         form.style.display = 'none';
         successMessage.style.display = 'block';
 
-        // Track conversion (optional: add Google Analytics/Meta Pixel)
         if (window.gtag) {
             window.gtag('event', 'conversion', {
                 'event_category': 'Lead',
@@ -206,43 +190,62 @@ form.addEventListener('submit', async (e) => {
             });
         }
 
-        // Scroll to success message
         successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
-        // Show error message
         alert(`There was an error submitting your request: ${result.error}\n\nPlease try again or contact support.`);
-
-        // Re-enable button
         submitBtn.disabled = false;
         submitBtn.classList.remove('loading');
     }
 });
 
 // ========================================
-// STICKY CTA BEHAVIOR
+// THE LUMINOUS THREAD — draw on scroll
+// ========================================
+
+const threadPath = document.getElementById('thread-path');
+
+function updateThread() {
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    if (threadPath) {
+        // Reveal a little ahead of the scroll so the tip leads the eye down.
+        const draw = Math.min(1, progress * 1.08 + 0.06);
+        threadPath.style.setProperty('--draw', draw.toFixed(4));
+    }
+}
+
+// ========================================
+// STICKY CTA BEHAVIOR (mobile)
 // ========================================
 
 function handleStickyCtaVisibility() {
-    const physicalBookSection = document.getElementById('physical-book');
-    const physicalBookRect = physicalBookSection.getBoundingClientRect();
-    const isPhysicalBookVisible = physicalBookRect.top < window.innerHeight && physicalBookRect.bottom > 0;
+    const bookSection = document.getElementById('s05');
+    if (!bookSection) return;
+    const rect = bookSection.getBoundingClientRect();
+    const bookVisible = rect.top < window.innerHeight && rect.bottom > 0;
 
-    if (window.scrollY > window.innerHeight && !isPhysicalBookVisible && window.innerWidth <= 768) {
+    if (window.scrollY > window.innerHeight && !bookVisible && window.innerWidth <= 768) {
         stickyCta.classList.add('visible');
     } else {
         stickyCta.classList.remove('visible');
     }
 }
 
-// Throttle scroll event for performance
-let scrollTimeout;
+// ========================================
+// SCROLL — throttled via rAF
+// ========================================
+
+let ticking = false;
 window.addEventListener('scroll', () => {
-    if (scrollTimeout) {
-        window.cancelAnimationFrame(scrollTimeout);
+    if (!ticking) {
+        window.requestAnimationFrame(() => {
+            updateThread();
+            handleStickyCtaVisibility();
+            ticking = false;
+        });
+        ticking = true;
     }
-    scrollTimeout = window.requestAnimationFrame(() => {
-        handleStickyCtaVisibility();
-    });
 });
 
 // ========================================
@@ -251,72 +254,31 @@ window.addEventListener('scroll', () => {
 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
         const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-
+        if (targetId === '#' || targetId === '#privacy') return; // privacy handled by modal
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
-            const offsetTop = targetElement.getBoundingClientRect().top + window.pageYOffset - 80;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
+            e.preventDefault();
+            const offsetTop = targetElement.getBoundingClientRect().top + window.pageYOffset;
+            window.scrollTo({ top: offsetTop, behavior: 'smooth' });
         }
     });
 });
 
 // ========================================
-// PARALLAX EFFECT (OPTIONAL)
+// SCROLL REVEAL (Intersection Observer)
 // ========================================
 
-const hero = document.getElementById('hero');
-
-function handleParallax() {
-    const scrolled = window.pageYOffset;
-    const parallaxSpeed = 0.5;
-
-    if (hero && scrolled <= window.innerHeight) {
-        hero.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
-    }
-}
-
-// Throttle parallax for performance
-let parallaxTimeout;
-window.addEventListener('scroll', () => {
-    if (parallaxTimeout) {
-        window.cancelAnimationFrame(parallaxTimeout);
-    }
-    parallaxTimeout = window.requestAnimationFrame(() => {
-        handleParallax();
-    });
-});
-
-// ========================================
-// INTERSECTION OBSERVER FOR ANIMATIONS
-// ========================================
-
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
+const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
         }
     });
-}, observerOptions);
+}, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
 
-// Observe author section, waitlist card, and physical book section for scroll animations
-document.querySelectorAll('.author-content, .download-card, .physical-book-layout, .physical-book-intro').forEach(element => {
-    element.style.opacity = '0';
-    element.style.transform = 'translateY(30px)';
-    element.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-    observer.observe(element);
-});
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 // ========================================
 // PRIVACY POLICY MODAL
@@ -331,25 +293,18 @@ function openPrivacyModal(e) {
     e.preventDefault();
     privacyModal.classList.add('active');
     privacyModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    document.body.style.overflow = 'hidden';
 }
 
 function closePrivacyModal() {
     privacyModal.classList.remove('active');
     privacyModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = ''; // Restore scrolling
+    document.body.style.overflow = '';
 }
 
-// Event listeners for opening modal
-privacyLinks.forEach(link => {
-    link.addEventListener('click', openPrivacyModal);
-});
-
-// Event listeners for closing modal
+privacyLinks.forEach(link => link.addEventListener('click', openPrivacyModal));
 modalClose.addEventListener('click', closePrivacyModal);
 modalOverlay.addEventListener('click', closePrivacyModal);
-
-// Close modal with Escape key
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && privacyModal.classList.contains('active')) {
         closePrivacyModal();
@@ -357,50 +312,18 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ========================================
-// ACCESSIBILITY ENHANCEMENTS
-// ========================================
-
-// Add keyboard navigation support for custom elements
-document.querySelectorAll('.cta-button, .cta-button-hero').forEach(button => {
-    button.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            button.click();
-        }
-    });
-});
-
-// ========================================
 // INITIALIZATION
 // ========================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Initial sticky CTA check
+    updateThread();
     handleStickyCtaVisibility();
-
-    // Add focus management for form
-    const firstInput = form.querySelector('input:not([disabled])');
-    if (firstInput) {
-        // Don't auto-focus on mobile to prevent keyboard popup
-        if (window.innerWidth > 768) {
-            setTimeout(() => firstInput.focus(), 100);
-        }
-    }
-
-    console.log('The Path Is You - Physical Edition Landing Page Initialized');
+    console.log('The Path Is You — cinematic descent initialized');
 });
 
 // ========================================
 // ERROR HANDLING
 // ========================================
 
-window.addEventListener('error', (e) => {
-    console.error('Global error:', e.error);
-    // Optional: Send to error tracking service
-});
-
-// Handle unhandled promise rejections
-window.addEventListener('unhandledrejection', (e) => {
-    console.error('Unhandled promise rejection:', e.reason);
-    // Optional: Send to error tracking service
-});
+window.addEventListener('error', (e) => console.error('Global error:', e.error));
+window.addEventListener('unhandledrejection', (e) => console.error('Unhandled promise rejection:', e.reason));

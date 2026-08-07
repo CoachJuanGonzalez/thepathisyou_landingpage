@@ -2,151 +2,240 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="description" content="The Path Is You by Juan Grey. Now in print. Order the physical edition and receive the 13-month Walking Year reflection practice.">
-    <meta name="theme-color" content="#0A0A0A">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="description" content="The Path Is You by Juan Grey. A book that makes your life impossible to look at the same way again. Order the physical edition and receive the 13-month Walking Year practice.">
+    <meta name="theme-color" content="#0B0B0C">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>The Path Is You - Physical Edition by Juan Grey</title>
+    <title>The Path Is You - by Juan Grey</title>
 
     <!-- Preload critical assets -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
 
     <!-- Open Graph / Social Media -->
-    <meta property="og:title" content="The Path Is You - Now in Print">
-    <meta property="og:description" content="The physical edition is here. Order now and receive the 13-month Walking Year reflection practice.">
+    <meta property="og:title" content="The Path Is You">
+    <meta property="og:description" content="Not answers. A reckoning with how you actually move. Now in print.">
     <meta property="og:type" content="website">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
 </head>
 <body>
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="eyebrow fade-in">NOW IN PRINT</div>
-            <h1 class="hero-title fade-in-delay-1">THE PATH IS<br>YOU</h1>
-            <div class="hero-description fade-in-delay-2">
-                <div class="description-divider"></div>
-                <p class="description-line">Your path isn't something you choose once.</p>
-                <p class="description-line">It's something you reveal every time you move without pretending.</p>
-                <p class="description-line">This book isn't about purpose.</p>
-                <p class="description-line">It's about the moment you stop outsourcing your direction.</p>
-                <div class="description-divider"></div>
-            </div>
-            <a href="#physical-book-cta" class="cta-button-hero fade-in-delay-3" aria-label="Get the physical book">
-                Get the Physical Book
-                <svg class="arrow-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10 4L10 16M10 16L4 10M10 16L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
+    <!-- ============================================================
+         THE LUMINOUS THREAD — one unbroken golden spine.
+         A single fixed SVG line drawn behind every section; its
+         "draw" progress is tied to scroll in script.js. It begins
+         at the hero title and pours into the book at section 05.
+    ============================================================= -->
+    <svg class="thread" id="thread" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 1000" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="threadGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F3E3B0"/>
+                <stop offset="50%" stop-color="#C6A15B"/>
+                <stop offset="100%" stop-color="#8A6E3A"/>
+            </linearGradient>
+        </defs>
+        <path id="thread-path"
+              d="M50 0
+                 C 50 60, 62 110, 50 160
+                 C 38 210, 30 260, 50 320
+                 C 70 380, 66 440, 50 500
+                 C 34 560, 40 620, 50 680
+                 C 60 740, 55 800, 50 860
+                 C 47 910, 50 960, 50 1000"
+              fill="none" stroke="url(#threadGrad)" stroke-width="0.6"
+              stroke-linecap="round"/>
+    </svg>
+
+    <!-- ============================================================
+         SECTION 01 — ENTER
+    ============================================================= -->
+    <section class="descent hero" id="s01">
+        <span class="marker marker-tl">01 / ENTER</span>
+        <a href="#s05" class="marker marker-tr enter-link">ENTER THE PATH</a>
+        <div class="hero-center">
+            <h1 class="hero-title">THE PATH<br>IS YOU</h1>
         </div>
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
+        <div class="scroll-indicator" aria-hidden="true">
+            <div class="mouse"><div class="wheel"></div></div>
         </div>
     </section>
 
-    <!-- Book Cover Showcase -->
-    <section class="book-showcase">
-        <div class="container">
-            <div class="book-image-wrapper">
-                <img src="WhatsApp Image 2026-02-24 at 3.40.44 PM.jpeg" alt="The Path Is You by Juan Grey - Book Cover" class="book-cover-image">
-                <div class="book-glow"></div>
-            </div>
-        </div>
+    <!-- ============================================================
+         SECTION 02 — A QUESTION
+    ============================================================= -->
+    <section class="descent line-section" id="s02">
+        <span class="marker marker-tl">02 / A QUESTION</span>
+        <p class="one-line reveal">You've spent your life searching for <em>the path</em>.</p>
     </section>
 
-    <!-- About the Book Section -->
-    <section class="about-section">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-header">
-                    <div class="section-divider"></div>
-                    <h2 class="section-title">About the Book</h2>
-                    <div class="section-divider"></div>
+    <!-- ============================================================
+         SECTION 03 — A QUESTION
+    ============================================================= -->
+    <section class="descent line-section" id="s03">
+        <span class="marker marker-tl">03 / A QUESTION</span>
+        <p class="one-line reveal">What if you've been looking in the wrong direction?</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION 04 — THE TRUTH
+    ============================================================= -->
+    <section class="descent line-section truth" id="s04">
+        <span class="marker marker-tl">04 / THE TRUTH</span>
+        <div class="beam" aria-hidden="true"></div>
+        <p class="one-line reveal">You don't find your path.<br>You reveal it &mdash; through how you move.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION 05 — THE BOOK (the order moment)
+    ============================================================= -->
+    <section class="descent book-section" id="s05">
+        <span class="marker marker-tl">05 / THE BOOK</span>
+        <div class="book-video-wrapper reveal">
+            <video
+                class="book-video"
+                controls
+                preload="none"
+                playsinline
+                poster="pathisyoubookpic.jpeg">
+                <source src="pathisyouvideo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="book-inner">
+            <div class="book-image-wrapper reveal">
+                <img src="pathisyoubookpic.jpeg" alt="The Path Is You by Juan Grey - hardcover edition" class="book-cover" loading="lazy">
+            </div>
+
+            <div class="book-details reveal">
+                <p class="book-copy">A book that doesn't inspire you &mdash; it makes your life impossible to look at the same way again. Not answers. A reckoning with how you actually move.</p>
+
+                <div class="price-block">
+                    <span class="price">$29 <span class="price-cur">USD</span></span>
+                    <span class="price-note">Single price. Nothing hidden.</span>
                 </div>
 
-                <div class="about-body">
-                    <p class="about-intro">
-                        <strong>The Path Is You</strong> is not a book about finding direction.<br>
-                        It's about understanding how direction actually forms.
-                    </p>
+                <a href="https://buy.stripe.com/14AaEX4JlgBJ8spaX3gfu04" target="_blank" rel="noopener noreferrer" class="btn btn-order" aria-label="Order The Path Is You now">
+                    ORDER NOW <span class="btn-arrow">&rarr;</span>
+                </a>
 
-                    <p class="about-description">
-                        Across eight chapters, Juan Grey explores a deeper truth most people never confront:<br>
-                        <em>identity isn't something you discover. It's something you generate through the way you move.</em>
-                    </p>
+                <ul class="pay-icons" aria-label="Accepted payment methods">
+                    <li>Visa</li>
+                    <li>Mastercard</li>
+                    <li>Amex</li>
+                    <li>Apple&nbsp;Pay</li>
+                    <li>Google&nbsp;Pay</li>
+                </ul>
 
-                    <div class="about-myths">
-                        <p class="myths-intro">This book dismantles the myths people build their lives on:</p>
-                        <ul class="myths-list">
-                            <li>that clarity comes first</li>
-                            <li>that confidence creates action</li>
-                            <li>that fulfillment waits at the destination</li>
-                            <li>that identity lives in thought instead of movement</li>
-                        </ul>
-                        <p class="myths-replacement">
-                            And replaces them with a harder truth:<br>
-                            <strong>your life is already becoming something, whether you choose it or not.</strong>
-                        </p>
-                    </div>
-
-                    <p class="about-approach">
-                        Blending lived experience, philosophy, and psychological insight,<br>
-                        <em>The Path Is You</em> challenges the idea that life is something you figure out first and live later.
-                    </p>
-
-                    <div class="about-core">
-                        <p class="core-truth">Instead, it offers a more demanding perspective:</p>
-                        <p class="core-message">
-                            You don't find your path.<br>
-                            You reveal it, step by step, through how you choose to live now.
-                        </p>
-                    </div>
-
-                    <p class="about-closing">
-                        This book isn't here to inspire you.<br>
-                        <strong>It's here to make your life impossible to look at the same way again.</strong>
-                    </p>
-                </div>
+                <p class="value-line">Hardcover &middot; matte finish &middot; includes the 13-month Walking Year practice &middot; made to be kept.</p>
             </div>
         </div>
     </section>
 
-    <!-- Next Edition Waitlist Section -->
-    <section class="download-section" id="waitlist">
+    <!-- ============================================================
+         SECTION 06 — WORDS FROM READERS
+         Real reader quotes, provided by the author.
+    ============================================================= -->
+    <section class="descent readers-section" id="s06">
+        <span class="marker marker-tl">06 / WORDS FROM READERS</span>
+        <h2 class="section-heading reveal">Words From Readers</h2>
+        <div class="readers-grid">
+            <figure class="reader-card reveal">
+                <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>&ldquo;I can't believe the way this was written. The way Juan puts things into perspective in a way that I can feel is crazy.&rdquo;</blockquote>
+                <figcaption>&mdash; Brianna</figcaption>
+            </figure>
+            <figure class="reader-card reveal">
+                <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>&ldquo;I kept closing the book because I wasn't ready for what it was asking me to face. Every time I came back, I knew exactly why and that was so powerful.&rdquo;</blockquote>
+                <figcaption>&mdash; Andrew T.</figcaption>
+            </figure>
+            <figure class="reader-card reveal">
+                <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>&ldquo;This book didn't tell me who to become. It quietly reminded me of who I'd been beneath all the noise. I haven't stopped thinking about it.&rdquo;</blockquote>
+                <figcaption>&mdash; Daniel R.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 07 — THE INVITATION (final CTA)
+    ============================================================= -->
+    <section class="descent invitation-section" id="s07">
+        <span class="marker marker-tl">07 / THE INVITATION</span>
+        <div class="invitation-inner">
+            <div class="invitation-photo reveal">
+                <img src="JuanGreyPicture.jpeg" alt="Juan Grey, author of The Path Is You" class="author-photo" loading="lazy">
+            </div>
+            <div class="invitation-note reveal">
+                <p class="note-eyebrow">About the Author</p>
+                <h2 class="note-name">Juan Grey</h2>
+                <div class="note-ornament" aria-hidden="true">
+                    <span class="ornament-line"></span>
+                    <span class="ornament-diamond">&#10022;</span>
+                    <span class="ornament-line"></span>
+                </div>
+
+                <p class="note-body">
+                    I didn't write this book to teach.<br>
+                    I wrote it because I had to.<br>
+                    Every lesson, every battle, every breakthrough<br>
+                    lived on this path is in these pages.
+                </p>
+                <p class="note-body">
+                    This is not just a book.<br>
+                    It's every truth I've had to face to become who I am.
+                </p>
+
+                <ul class="note-roles" aria-label="Juan Grey">
+                    <li>Actor</li>
+                    <li>Producer</li>
+                    <li>DJ</li>
+                    <li>Entrepreneur</li>
+                    <li>Fighter</li>
+                </ul>
+
+                <p class="note-signature">Juan Grey</p>
+
+                <a href="https://buy.stripe.com/14AaEX4JlgBJ8spaX3gfu04" target="_blank" rel="noopener noreferrer" class="btn btn-order" aria-label="Order your copy now">
+                    ORDER YOUR COPY <span class="btn-arrow">&rarr;</span>
+                </a>
+
+                <ul class="trust-bar" aria-label="Order assurances">
+                    <li>Free shipping worldwide</li>
+                    <li>Secure checkout (Stripe)</li>
+                    <li>30-day REFUND</li>
+                    <li>More than a book &mdash; a lifelong companion</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         WAITLIST — demoted below the order moment.
+         Buyers buy above; the not-yet-ready join here.
+    ============================================================= -->
+    <section class="waitlist-section" id="waitlist">
         <div class="container">
-            <div class="download-card">
+            <div class="waitlist-card">
                 <div class="card-header">
-                    <div class="header-divider"></div>
-                    <p class="card-eyebrow">NEXT EDITION</p>
-                    <h2 class="card-title">Be the First to Know When<br><span class="highlight">THE NEXT EDITION</span> Arrives</h2>
+                    <p class="card-eyebrow">NOT READY YET?</p>
+                    <h2 class="card-title">Be the first to know when<br>the <span class="highlight">next edition</span> arrives.</h2>
                 </div>
 
-                <form id="audiobook-form" class="audiobook-form" novalidate>
-                    <div class="form-intro">
-                        <p>Leave your details and we'll notify you the moment the next edition is available.</p>
-                    </div>
-
+                <form id="audiobook-form" class="waitlist-form" novalidate>
                     <div class="form-group">
                         <label for="email" class="sr-only">Email Address</label>
                         <div class="input-wrapper">
-                            <svg class="input-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
-                                <path d="M3 7L12 13L21 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
                             <input
                                 type="email"
                                 id="email"
                                 name="email"
-                                placeholder="Enter your email address"
+                                placeholder="Your email address"
                                 required
                                 aria-required="true"
                                 autocomplete="email"
@@ -158,15 +247,11 @@
                     <div class="form-group">
                         <label for="firstName" class="sr-only">First Name</label>
                         <div class="input-wrapper">
-                            <svg class="input-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
-                                <path d="M6 21C6 17.686 8.686 15 12 15C15.314 15 18 17.686 18 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
                             <input
                                 type="text"
                                 id="firstName"
                                 name="firstName"
-                                placeholder="Enter your first name"
+                                placeholder="Your first name"
                                 required
                                 aria-required="true"
                                 autocomplete="given-name"
@@ -175,7 +260,6 @@
                         <span class="error-message" id="firstName-error" role="alert"></span>
                     </div>
 
-                    <!-- Consent Checkbox -->
                     <div class="form-group checkbox-group">
                         <label class="checkbox-label">
                             <input
@@ -197,110 +281,26 @@
                     <!-- Honeypot field for bot detection (hidden from humans) -->
                     <div class="honeypot" aria-hidden="true">
                         <label for="website">Website</label>
-                        <input
-                            type="text"
-                            id="website"
-                            name="website"
-                            tabindex="-1"
-                            autocomplete="off"
-                        >
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                     </div>
 
-                    <button type="submit" class="cta-button" id="submit-btn" disabled>
-                        <span class="btn-text">NOTIFY ME WHEN IT'S AVAILABLE</span>
+                    <button type="submit" class="btn btn-waitlist" id="submit-btn" disabled>
+                        <span class="btn-text">NOTIFY ME</span>
                         <span class="btn-loader"></span>
                     </button>
 
-                    <div class="form-footer">
-                        <p class="trust-text">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M8 2L10 6L14 7L11 10L12 14L8 12L4 14L5 10L2 7L6 6L8 2Z" fill="#4A3B6F"/>
-                            </svg>
-                            No spam. You'll only hear from us when it matters.
-                        </p>
-                        <p class="privacy-text">
-                            <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="1" y="6" width="10" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                                <path d="M3 6V4C3 2.34315 4.34315 1 6 1C7.65685 1 9 2.34315 9 4V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                            </svg>
-                            Your privacy is protected
-                        </p>
-                    </div>
+                    <p class="trust-text">No spam. You'll only hear from us when it matters.</p>
                 </form>
 
                 <div id="success-message" class="success-message" style="display: none;">
                     <div class="success-icon">
-                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="32" cy="32" r="30" stroke="#D4AF37" stroke-width="3"/>
-                            <path d="M20 32L28 40L44 24" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="30" stroke="#C6A15B" stroke-width="3"/>
+                            <path d="M20 32L28 40L44 24" stroke="#C6A15B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
-                    <h3>You're on the List.</h3>
+                    <h3>You're on the list.</h3>
                     <p>We'll reach out the moment the next edition is ready. Until then, the path continues.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Author Section -->
-    <section class="author-section">
-        <div class="container">
-            <div class="author-content">
-                <div class="author-image">
-                    <img src="JG1.jpeg" alt="Juan Grey - Author of The Path Is You" class="author-photo">
-                </div>
-                <div class="author-bio">
-                    <h2 class="author-title">Meet Juan Grey</h2>
-                    <p class="author-description">From stepping into arenas across the world to building a life shaped by movement instead of comfort, his work explores what happens when you stop waiting to become someone and start walking as them now.</p>
-                    <p class="author-philosophy">His philosophy is simple but demanding:<br>
-                    <em>clarity doesn't come from thinking harder. It comes from moving honestly.</em></p>
-                    <p class="author-description"><strong>The Path Is You</strong> is the first expression of that idea. A reflection born from real environments, real decisions, and the quiet understanding that identity isn't found. It's revealed through how you walk.</p>
-                    <p class="author-closing">This is not about motivation.<br>
-                    <strong>It's about embodiment.</strong></p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Physical Book Section -->
-    <section class="physical-book-section" id="physical-book">
-        <div class="container">
-            <div class="physical-book-content">
-                <div class="physical-book-header">
-                    <div class="section-divider"></div>
-                    <h2 class="section-title">Ready to Walk the Path?</h2>
-                    <div class="section-divider"></div>
-                </div>
-
-                <div class="physical-book-intro">
-                    <p>The physical edition of <strong>The Path Is You</strong> is designed to stay with you.</p>
-                    <p>More than a book, it includes the Walking Year practice — a 13-month reflection system meant to be revisited as your life evolves.</p>
-                    <p class="physical-book-mirror">This is not a journal.<br>It's a companion for people who choose to live their path consciously.</p>
-                </div>
-
-                <div class="physical-book-layout" id="physical-book-cta">
-                    <div class="physical-book-image-wrapper">
-                        <img src="WhatsApp%20Image%202026-03-13%20at%205.15.02%20AM.jpeg" alt="The Path Is You - Physical Edition by Juan Grey" class="physical-book-cover">
-                        <div class="book-glow"></div>
-                    </div>
-
-                    <div class="physical-book-details">
-                        <ul class="physical-book-features">
-                            <li>The complete physical edition of The Path Is You</li>
-                            <li>The 13-month Walking Year reflection practice</li>
-                            <li>A book designed to be revisited as your path unfolds</li>
-                        </ul>
-
-                        <a href="https://buy.stripe.com/14AaEX4JlgBJ8spaX3gfu04" target="_blank" rel="noopener noreferrer" class="cta-button-physical" aria-label="Get the physical book">
-                            GET THE PHYSICAL BOOK
-                        </a>
-
-                        <div class="physical-book-pricing">
-                            <span class="price-standard">$29 Standard</span>
-                            <span class="price-divider">|</span>
-                            <span class="price-founder">$49 Signed Founder Edition</span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -310,18 +310,13 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-main">
-                    <p class="footer-copyright">&copy; 2026 Juan Grey. All rights reserved.</p>
-                    <p class="footer-tagline">The path is you. The journey begins now.</p>
-                </div>
+                <p class="footer-copyright">&copy; 2026 Juan Grey. All rights reserved.</p>
                 <div class="footer-links">
                     <a href="#privacy" class="footer-link">Privacy Policy</a>
                 </div>
-                <div class="footer-powered">
-                    <a href="https://pvrpose.ai/" target="_blank" rel="noopener noreferrer" class="powered-by">
-                        Powered By <span class="pvrpose-brand">PVRPOSE AI</span>
-                    </a>
-                </div>
+                <a href="https://pvrpose.ai/" target="_blank" rel="noopener noreferrer" class="powered-by">
+                    Powered By <span class="pvrpose-brand">PVRPOSE AI</span>
+                </a>
             </div>
         </div>
     </footer>
@@ -329,8 +324,8 @@
     <!-- Sticky CTA (Mobile) -->
     <div class="sticky-cta" id="sticky-cta">
         <div class="sticky-cta-content">
-            <span class="sticky-cta-text">Now in Print</span>
-            <a href="#physical-book-cta" class="sticky-cta-button">Order Now</a>
+            <span class="sticky-cta-text">$29 &middot; Now in print</span>
+            <a href="https://buy.stripe.com/14AaEX4JlgBJ8spaX3gfu04" target="_blank" rel="noopener noreferrer" class="sticky-cta-button">Order Now</a>
         </div>
     </div>
 
