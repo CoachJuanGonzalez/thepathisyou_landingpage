@@ -235,68 +235,59 @@
         </div>
     </section>
 
-    <!-- ============================================================
-         WAITLIST — demoted below the order moment.
-         Buyers buy above; the not-yet-ready join here.
-    ============================================================= -->
-    <section class="waitlist-section" id="waitlist">
+    <!-- Footer -->
+    <footer class="footer" id="waitlist">
         <div class="container">
-            <div class="waitlist-card">
-                <div class="card-header">
-                    <p class="card-eyebrow">NOT READY YET?</p>
-                    <h2 class="card-title">Be the first to know when<br>the <span class="highlight">next edition</span> arrives.</h2>
-                </div>
+            <!-- STAY ON THE PATH — a quiet connection offer, not an exit ramp.
+                 Small, below the final CTA; never competes with Order Now. -->
+            <div class="stay-card">
+                <p class="stay-eyebrow">Stay on the path</p>
+                <p class="stay-copy">Occasional writing and reflections from Juan, for the ones who want to keep going.</p>
 
-                <form id="audiobook-form" class="waitlist-form" novalidate>
-                    <div class="form-group">
-                        <label for="email" class="sr-only">Email Address</label>
-                        <div class="input-wrapper">
+                <form id="audiobook-form" class="stay-form" novalidate>
+                    <div class="stay-fields">
+                        <div class="stay-field">
+                            <label for="email" class="sr-only">Email Address</label>
                             <input
                                 type="email"
                                 id="email"
                                 name="email"
-                                placeholder="Your email address"
+                                placeholder="Email"
                                 required
                                 aria-required="true"
                                 autocomplete="email"
                             >
                         </div>
-                        <span class="error-message" id="email-error" role="alert"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="firstName" class="sr-only">First Name</label>
-                        <div class="input-wrapper">
+                        <div class="stay-field">
+                            <label for="firstName" class="sr-only">First Name</label>
                             <input
                                 type="text"
                                 id="firstName"
                                 name="firstName"
-                                placeholder="Your first name"
+                                placeholder="First name"
                                 required
                                 aria-required="true"
                                 autocomplete="given-name"
                             >
                         </div>
-                        <span class="error-message" id="firstName-error" role="alert"></span>
+                        <button type="submit" class="stay-join" id="submit-btn" disabled>
+                            <span class="btn-text">Join &rarr;</span>
+                            <span class="btn-loader"></span>
+                        </button>
                     </div>
 
-                    <div class="form-group checkbox-group">
-                        <label class="checkbox-label">
-                            <input
-                                type="checkbox"
-                                id="commitment"
-                                name="commitment"
-                                required
-                                aria-required="true"
-                                class="checkbox-input"
-                            >
-                            <span class="checkbox-custom"></span>
-                            <span class="checkbox-text">
-                                I'd like to receive updates about the next edition and occasional insights from Juan Grey.
-                            </span>
-                        </label>
-                        <span class="error-message" id="commitment-error" role="alert"></span>
-                    </div>
+                    <label class="stay-consent">
+                        <input
+                            type="checkbox"
+                            id="commitment"
+                            name="commitment"
+                            required
+                            aria-required="true"
+                            class="checkbox-input"
+                        >
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-text">I'd like to receive occasional writing and reflections from Juan Grey.</span>
+                    </label>
 
                     <!-- Honeypot field for bot detection (hidden from humans) -->
                     <div class="honeypot" aria-hidden="true">
@@ -304,31 +295,17 @@
                         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                     </div>
 
-                    <button type="submit" class="btn btn-waitlist" id="submit-btn" disabled>
-                        <span class="btn-text">NOTIFY ME</span>
-                        <span class="btn-loader"></span>
-                    </button>
-
-                    <p class="trust-text">No spam. You'll only hear from us when it matters.</p>
+                    <span class="error-message" id="email-error" role="alert"></span>
+                    <span class="error-message" id="firstName-error" role="alert"></span>
+                    <span class="error-message" id="commitment-error" role="alert"></span>
                 </form>
 
                 <div id="success-message" class="success-message" style="display: none;">
-                    <div class="success-icon">
-                        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="32" cy="32" r="30" stroke="#C6A15B" stroke-width="3"/>
-                            <path d="M20 32L28 40L44 24" stroke="#C6A15B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3>You're on the list.</h3>
-                    <p>We'll reach out the moment the next edition is ready. Until then, the path continues.</p>
+                    <p class="stay-eyebrow">You're on the path.</p>
+                    <p class="stay-copy">Juan will be in touch. Until then, keep going.</p>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
             <div class="footer-content">
                 <p class="footer-copyright">&copy; 2026 Juan Grey. All rights reserved.</p>
                 <div class="footer-links">
