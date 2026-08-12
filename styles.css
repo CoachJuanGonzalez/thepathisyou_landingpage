@@ -499,10 +499,25 @@ body {
     font-weight: 300;
     font-size: clamp(1rem, 2.8vw, 1.12rem);
     line-height: 1.85;
-    color: var(--bone);
-    margin-bottom: 22px;
+    color: var(--bone-dim);           /* setup line sits back, quieter */
+    margin-bottom: 26px;
 }
-.note-body:last-of-type { margin-bottom: 32px; }
+.note-body:last-of-type { margin-bottom: 34px; }
+
+/* Closing line = the emotional payoff of the note. Elevated to serif so it
+   reads as a statement, not a caption. Gold accent on "still walking it". */
+.note-body-lead {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.2rem, 3.4vw, 1.5rem);
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: var(--bone);
+}
+.note-body-lead em {
+    font-style: normal;
+    color: var(--gold);
+}
 
 /* ACTOR | PRODUCER | DJ | ENTREPRENEUR | FIGHTER */
 .note-roles {
