@@ -278,8 +278,18 @@ body {
     font-weight: 300;
     line-height: 1.8;
     color: var(--bone);
-    margin-bottom: 40px;
+    margin-bottom: 20px;              /* tighter rhythm between reflective lines */
 }
+.book-copy:last-of-type { margin-bottom: 40px; }
+/* The closing line lands as the payoff: serif, a touch larger, gold accent on the title */
+.book-copy-close {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.15rem, 3.4vw, 1.4rem);
+    line-height: 1.5;
+    margin-top: 8px;
+}
+.book-copy-close em { font-style: normal; color: var(--gold); }
 
 .price-block {
     display: flex;
